@@ -10,18 +10,18 @@ This repository serves as a practical learning journal and a technical portfolio
 
 ---
 
-## 0578b19a3360292c22bede3cf6a79272
+## Hacking Club
+
+Technical write-ups based on machines and laboratories from Hacking Club.
 
 ### Stonks
 
 A technical write-up of the Stonks lab, documenting reconnaissance, web application enumeration, the identification of Server-Side Request Forgery (SSRF) and command injection, initial access, and privilege escalation.
 
-[View the Stonks write-up](0578b19a3360292c22bede3cf6a79272/stonks/README.md)
+[View the Stonks write-up](Hacking_Club/stonks/README.md)
 
 ### Privesc Linux - 2
 
 A technical write-up of the Privesc Linux - 2 lab, documenting initial access via SSH, enumeration of hidden files, discovery of hardcoded credentials, lateral movement to the sysadmin user, and privilege escalation through abuse of a cron-executed backup script.
 
-[View the Privesc Linux - 2 write-up](0578b19a3360292c22bede3cf6a79272/Privesc_Linux_2/README.md)
-
----
+[View the Privesc Linux - 2 write-up](Hacking_Club/Privesc_Linux_2/README.md)
