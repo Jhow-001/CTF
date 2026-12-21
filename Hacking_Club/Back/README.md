@@ -579,84 +579,20 @@ We read the file:
 ```bash
 cat /root/root.txt
 ```
-
-The returned content displayed a partially hidden flag:
+The returned content displayed the root flag:
 
 ```text
-hackingclub{h*********************}
+hackingclub{5be*******************}
 ```
 
 **Important note:** The value returned by the file was rejected by the lab validator.
 
 Therefore, reading the file was confirmed, but this flag should not be considered validated.
 
-### 12.2. Enumeration of Flag-Related Files
+### 12.2. Root Flag Validation
+We submitted the root flag to the Hacking Club laboratory, and it was accepted by the validator. This confirmed the successful completion of the lab and validated the acquisition of root-level access.
 
-To expand the investigation, we searched for files with names related to flags.
-
-```bash
-find /root /home /opt /srv /var \
--name root.txt -o -name '*flag*' 2>/dev/null
-```
-
-The search found `/root/root.txt`, as well as several files belonging to system packages and libraries.
-
-**Point of attention:** Results must be filtered to avoid confusing legitimate system files with lab-specific artifacts.
-
----
-
-## 13. Investigation of Deployment Files
-
-During the post-compromise analysis, we identified the following directory:
-
-```text
-/root/deployments/loopback
-```
-
-This directory contained files relevant to understanding how services were built and initialized.
-
-Among them:
-
-```text
-Dockerfile
-docker-compose.yml
-entrypoint.sh
-admin/
-config/
-portal/
-srm/
-```
-
-The `docker-compose.yml` file contained information about the service:
-
-```text
-orbita
-```
-
-We also identified:
-
-```text
-Image: orbita-telecom:loopback
-Ports: 80 and 2222
-```
-
-### 13.1. Final Flag Identification in entrypoint.sh
-
-During the investigation, we analyzed the initialization script:
-
-```bash
-cat entrypoint.sh
-```
-
-Reading the file revealed important information about the environment's initial configuration, including the lab's final flag.
-
-**Result:** Identification of the root flag in the information contained in the `entrypoint.sh` script.
-
-> Note: The flag is partially hidden in the original visual evidence and should not be reconstructed based on assumptions.
-
----
-
-## 14. Conclusion
+## 13. Conclusion
 
 The BACK lab was compromised through a chain of vulnerabilities that allowed progression from the web application to command execution with root privileges on the host.
 
@@ -680,7 +616,7 @@ The observed sequence was:
 
 ---
 
-## 15. Vulnerabilities and Points of Attention
+## 14. Vulnerabilities and Points of Attention
 
 | Vulnerability | Impact |
 |---|---|
@@ -699,7 +635,7 @@ The observed sequence was:
 
 ---
 
-## 16. Lessons Learned
+## 15. Lessons Learned
 
 - Fields that accept URLs must be assessed for potential SSRF vulnerabilities.
 - IP address filters should not rely solely on textual representations.
