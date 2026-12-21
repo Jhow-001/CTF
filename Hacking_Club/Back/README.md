@@ -585,10 +585,6 @@ The returned content displayed the root flag:
 hackingclub{5be*******************}
 ```
 
-**Important note:** The value returned by the file was rejected by the lab validator.
-
-Therefore, reading the file was confirmed, but this flag should not be considered validated.
-
 ### 12.2. Root Flag Validation
 We submitted the root flag to the Hacking Club laboratory, and it was accepted by the validator. This confirmed the successful completion of the lab and validated the acquisition of root-level access.
 
