@@ -652,4 +652,4 @@ The observed sequence was:
 **Category:** Web Exploitation / Linux Privilege Escalation  
 **Techniques:** Reconnaissance, SSRF, Internal Service Discovery, SQL Injection, Source Code Analysis, Credential Discovery, XXE, SSH Access, Configuration Enumeration, MCP, JSON-RPC, Command Injection, Host Compromise.
 
-**Result:** Command execution with `root` privileges on the host confirmed. Final flag identified in `entrypoint.sh`.
+---
